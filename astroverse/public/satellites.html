@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satellites — Space&ME</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>" />
+  <style>
+    /* ── Satellites page specific styles ─────────────────────── */
+    .satellites-page {
+      padding-top: 70px;
+      padding-bottom: 6rem;
+    }
+
+    .satellites-hero {
+      text-align: center;
+      padding: 4rem 2rem 3.5rem;
+    }
+
+    /* Agency section */
+    .agency-section {
+      max-width: 1100px;
+      margin: 0 auto 5rem;
+      padding: 0 2rem;
+      scroll-margin-top: 90px;
+    }
+
+    .agency-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+    }
+
+    .agency-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .agency-badge.nasa      { background: rgba(11, 61, 145, 0.25); border: 1px solid rgba(11, 61, 145, 0.5); }
+    .agency-badge.isro      { background: rgba(255, 153, 51, 0.2); border: 1px solid rgba(255, 153, 51, 0.4); }
+    .agency-badge.esa       { background: rgba(0, 58, 112, 0.25); border: 1px solid rgba(79, 160, 216, 0.4); }
+    .agency-badge.jaxa      { background: rgba(0, 160, 233, 0.2); border: 1px solid rgba(0, 160, 233, 0.4); }
+    .agency-badge.roscosmos { background: rgba(230, 51, 41, 0.2); border: 1px solid rgba(230, 51, 41, 0.4); }
+
+    .agency-title-block h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .agency-title-block .agency-full-name {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+    }
+
+    .agency-intro {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+      color: #b0bcd4;
+      line-height: 1.8;
+      font-size: 0.97rem;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Satellite cards grid */
+    .satellite-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .satellite-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      transition: all var(--transition);
+      animation: fadeInUp 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .satellite-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 212, 255, 0.3);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .satellite-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .satellite-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .satellite-name {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--star-white);
+      margin-bottom: 0.25rem;
+    }
+
+    .satellite-launch {
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: var(--aurora-cyan);
+      font-family: var(--font-display);
+    }
+
+    .satellite-desc {
+      font-size: 0.875rem;
+      color: var(--text-dim);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    .satellite-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .sat-tag {
+      font-size: 0.65rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      font-family: var(--font-display);
+      background: rgba(0, 212, 255, 0.06);
+      border: 1px solid rgba(0, 212, 255, 0.18);
+      color: var(--aurora-cyan);
+    }
+
+    .sat-tag.status-active   { background: rgba(0, 255, 157, 0.08); border-color: rgba(0, 255, 157, 0.25); color: var(--aurora-green); }
+    .sat-tag.status-retired  { background: rgba(255, 45, 120, 0.08); border-color: rgba(255, 45, 120, 0.25); color: #ff7aa8; }
+    .sat-tag.status-ongoing  { background: rgba(123, 47, 255, 0.1); border-color: rgba(123, 47, 255, 0.3); color: #b388ff; }
+
+    /* Agency accent colors on headers */
+    .nasa-accent   { color: #5b9fff; }
+    .isro-accent   { color: #ffb347; }
+    .esa-accent    { color: #4fa0d8; }
+    .jaxa-accent   { color: #00c8ff; }
+    .roscos-accent { color: #ff6b6b; }
+
+    /* Stagger animations */
+    .satellite-card:nth-child(1)  { animation-delay: 0.04s; }
+    .satellite-card:nth-child(2)  { animation-delay: 0.08s; }
+    .satellite-card:nth-child(3)  { animation-delay: 0.12s; }
+    .satellite-card:nth-child(4)  { animation-delay: 0.16s; }
+    .satellite-card:nth-child(5)  { animation-delay: 0.20s; }
+    .satellite-card:nth-child(6)  { animation-delay: 0.24s; }
+
+    /* Agency quick-jump bar */
+    .agency-jump-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0 2rem 2.5rem;
+    }
+
+    .jump-btn {
+      padding: 0.55rem 1.25rem;
+      border-radius: 30px;
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      background: rgba(0, 212, 255, 0.04);
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .jump-btn:hover {
+      background: rgba(0, 212, 255, 0.1);
+      border-color: rgba(0, 212, 255, 0.4);
+      color: var(--aurora-cyan);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="Space&ME Home">Space<span>&amp;ME</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+      <li class="nav-dropdown">
+        <a href="satellites.html" class="nav-dropdown-trigger active">Satellites <span class="dropdown-arrow">▾</span></a>
+        <div class="dropdown-menu">
+          <a href="satellites.html#nasa" class="dropdown-item"><span class="agency-dot nasa-dot"></span>NASA</a>
+          <a href="satellites.html#isro" class="dropdown-item"><span class="agency-dot isro-dot"></span>ISRO</a>
+          <a href="satellites.html#esa" class="dropdown-item"><span class="agency-dot esa-dot"></span>ESA</a>
+          <a href="satellites.html#jaxa" class="dropdown-item"><span class="agency-dot jaxa-dot"></span>JAXA</a>
+          <a href="satellites.html#roscosmos" class="dropdown-item"><span class="agency-dot roscosmos-dot"></span>Roscosmos</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="satellites-page">
+
+      <!-- Hero -->
+      <div class="satellites-hero">
+        <p class="hero-eyebrow">HUMAN EYES IN SPACE</p>
+        <h1 class="hero-title" style="font-size: clamp(2rem, 5vw, 3.5rem); opacity:1;">
+          Satellites &amp; <span class="gradient-text">Space Agencies</span>
+        </h1>
+        <p class="hero-subtitle" style="margin: 0 auto;">
+          Explore the remarkable spacecraft launched by humanity's greatest space agencies — from Earth observation to deep space exploration.
+        </p>
+      </div>
+
+      <!-- Quick-jump bar -->
+      <div class="agency-jump-bar">
+        <a href="#nasa" class="jump-btn">🇺🇸 NASA</a>
+        <a href="#isro" class="jump-btn">🇮🇳 ISRO</a>
+        <a href="#esa" class="jump-btn">🇪🇺 ESA</a>
+        <a href="#jaxa" class="jump-btn">🇯🇵 JAXA</a>
+        <a href="#roscosmos" class="jump-btn">🇷🇺 Roscosmos</a>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!-- NASA ─────────────────────────────────────────────── -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      <section id="nasa" class="agency-section">
+        <div class="agency-header">
+          <div class="agency-badge nasa">🚀</div>
+          <div class="agency-title-block">
+            <h2 class="nasa-accent">NASA</h2>
+            <p class="agency-full-name">NATIONAL AERONAUTICS AND SPACE ADMINISTRATION · USA · EST. 1958</p>
+          </div>
+        </div>
+        <div class="agency-intro">
+          Founded in 1958, NASA is the world's leading space agency, responsible for landmark achievements including the Apollo Moon landings, the Space Shuttle program, the International Space Station, and a fleet of deep-space probes. NASA's missions range from Earth observation and climate science to exploring the farthest reaches of our solar system and beyond.
+        </div>
+        <div class="satellite-grid">
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🔭</span>
+              <div>
+                <div class="satellite-name">Hubble Space Telescope</div>
+                <div class="satellite-launch">LAUNCHED: APRIL 24, 1990</div>
+              </div>
+            </div>
+            <p class="satellite-desc">One of the most productive scientific instruments ever built, Hubble has provided stunning images of galaxies billions of light-years away. It helped determine the age of the universe (~13.8 billion years) and provided crucial evidence for the accelerating expansion of the universe driven by dark energy.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Deep Space</span>
+              <span class="sat-tag">Optical</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🌌</span>
+              <div>
+                <div class="satellite-name">James Webb Space Telescope</div>
+                <div class="satellite-launch">LAUNCHED: DEC 25, 2021</div>
+              </div>
+            </div>
+            <p class="satellite-desc">The most powerful space telescope ever built, JWST observes the universe in infrared light. Positioned 1.5 million km from Earth at Lagrange point 2, it can see the first galaxies that formed after the Big Bang and peer through dust clouds to study star and planet formation.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Infrared</span>
+              <span class="sat-tag">L2 Orbit</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🪐</span>
+              <div>
+                <div class="satellite-name">Voyager 1 &amp; 2</div>
+                <div class="satellite-launch">LAUNCHED: 1977</div>
+              </div>
+            </div>
+            <p class="satellite-desc">The farthest human-made objects in existence. Voyager 1 entered interstellar space in 2012, now over 23 billion km from Earth. Both probes conducted spectacular flybys of Jupiter, Saturn, Uranus, and Neptune, transforming our understanding of the outer solar system.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Interstellar</span>
+              <span class="sat-tag">Flyby</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🔴</span>
+              <div>
+                <div class="satellite-name">Mars Perseverance Rover</div>
+                <div class="satellite-launch">LAUNCHED: JULY 30, 2020</div>
+              </div>
+            </div>
+            <p class="satellite-desc">NASA's most advanced Mars rover, Perseverance is exploring the Jezero Crater — an ancient lake bed — searching for signs of past microbial life. It carried the Ingenuity helicopter, achieving the first powered flight on another planet, and is collecting rock samples for future return to Earth.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Mars</span>
+              <span class="sat-tag">Astrobiology</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">☀️</span>
+              <div>
+                <div class="satellite-name">Parker Solar Probe</div>
+                <div class="satellite-launch">LAUNCHED: AUG 12, 2018</div>
+              </div>
+            </div>
+            <p class="satellite-desc">The fastest human-made object ever, Parker Solar Probe travels at over 690,000 km/h and has flown closer to the Sun than any previous spacecraft. It "touched" the Sun's outer corona in 2021, helping scientists understand why the corona is hotter than the solar surface.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Solar</span>
+              <span class="sat-tag">Record Speed</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🌍</span>
+              <div>
+                <div class="satellite-name">Terra &amp; Aqua (EOS)</div>
+                <div class="satellite-launch">LAUNCHED: 1999 &amp; 2002</div>
+              </div>
+            </div>
+            <p class="satellite-desc">Cornerstones of NASA's Earth Observing System, Terra and Aqua monitor Earth's land, oceans, and atmosphere. Their MODIS instruments track wildfires, deforestation, sea surface temperature, cloud cover, and global vegetation — providing essential climate science data for over two decades.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Earth Obs.</span>
+              <span class="sat-tag">Climate</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!-- ISRO ─────────────────────────────────────────────── -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      <section id="isro" class="agency-section">
+        <div class="agency-header">
+          <div class="agency-badge isro">🇮🇳</div>
+          <div class="agency-title-block">
+            <h2 class="isro-accent">ISRO</h2>
+            <p class="agency-full-name">INDIAN SPACE RESEARCH ORGANISATION · INDIA · EST. 1969</p>
+          </div>
+        </div>
+        <div class="agency-intro">
+          ISRO has established India as a major space power with cost-effective missions that have achieved remarkable firsts. From the Mars Orbiter Mission (Mangalyaan) — succeeding on its first attempt and at a fraction of typical mission costs — to Chandrayaan-3's historic soft landing near the Moon's south pole in 2023, ISRO continues to push boundaries. ISRO also operates one of the world's largest fleets of Earth observation and communication satellites.
+        </div>
+        <div class="satellite-grid">
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🌙</span>
+              <div>
+                <div class="satellite-name">Chandrayaan-3</div>
+                <div class="satellite-launch">LAUNCHED: JULY 14, 2023</div>
+              </div>
+            </div>
+            <p class="satellite-desc">India's landmark lunar mission that achieved a historic soft landing near the Moon's south pole on August 23, 2023 — making India the fourth country to soft-land on the Moon and the first to do so at the south pole. The Pragyan rover explored the lunar surface and detected sulfur and other elements in the regolith.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-retired">Mission Complete</span>
+              <span class="sat-tag">Moon</span>
+              <span class="sat-tag">Historic First</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🔴</span>
+              <div>
+                <div class="satellite-name">Mangalyaan (MOM)</div>
+                <div class="satellite-launch">LAUNCHED: NOV 5, 2013</div>
+              </div>
+            </div>
+            <p class="satellite-desc">India's Mars Orbiter Mission made ISRO only the fourth space agency to reach Mars — and the first Asian nation to do so. Remarkably, it succeeded on its very first attempt and cost only ₹450 crore (~$74 million), making it one of the most cost-effective interplanetary missions ever flown. It operated for 8 years.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-retired">Retired 2022</span>
+              <span class="sat-tag">Mars</span>
+              <span class="sat-tag">Orbiter</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">☀️</span>
+              <div>
+                <div class="satellite-name">Aditya-L1</div>
+                <div class="satellite-launch">LAUNCHED: SEPT 2, 2023</div>
+              </div>
+            </div>
+            <p class="satellite-desc">India's first dedicated solar observatory, Aditya-L1 is placed at the Sun-Earth Lagrange Point 1, 1.5 million km from Earth. It studies the solar corona, solar wind, and space weather events with seven scientific payloads, helping predict solar storms that can disrupt satellites and power grids on Earth.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Solar</span>
+              <span class="sat-tag">L1 Orbit</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🛰️</span>
+              <div>
+                <div class="satellite-name">IRNSS / NavIC</div>
+                <div class="satellite-launch">LAUNCHED: 2013–2018</div>
+              </div>
+            </div>
+            <p class="satellite-desc">India's own regional navigation satellite system, NavIC (Navigation with Indian Constellation) provides accurate position and timing services across India and surrounding regions up to 1,500 km. The 7-satellite constellation makes India one of only five countries/unions with an independent navigation system.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Navigation</span>
+              <span class="sat-tag">7 Satellites</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🌏</span>
+              <div>
+                <div class="satellite-name">Cartosat Series</div>
+                <div class="satellite-launch">LAUNCHED: 2005–PRESENT</div>
+              </div>
+            </div>
+            <p class="satellite-desc">ISRO's family of Earth observation satellites providing high-resolution cartographic imagery for urban planning, infrastructure mapping, disaster management, and border surveillance. Cartosat-3, launched in 2019, provides sub-30 cm resolution — among the sharpest civilian Earth imagery available.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Earth Obs.</span>
+              <span class="sat-tag">Hi-Res</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🌙</span>
+              <div>
+                <div class="satellite-name">Chandrayaan-1</div>
+                <div class="satellite-launch">LAUNCHED: OCT 22, 2008</div>
+              </div>
+            </div>
+            <p class="satellite-desc">India's first lunar mission orbited the Moon at 100 km altitude for 312 days. Its most celebrated discovery was confirming the presence of water ice on the Moon's surface using NASA's Moon Mineralogy Mapper instrument — a finding that transformed our understanding of lunar resources and future habitation potential.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-retired">Retired 2009</span>
+              <span class="sat-tag">Moon</span>
+              <span class="sat-tag">Water Discovery</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!-- ESA ──────────────────────────────────────────────── -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      <section id="esa" class="agency-section">
+        <div class="agency-header">
+          <div class="agency-badge esa">🇪🇺</div>
+          <div class="agency-title-block">
+            <h2 class="esa-accent">ESA</h2>
+            <p class="agency-full-name">EUROPEAN SPACE AGENCY · 22 MEMBER STATES · EST. 1975</p>
+          </div>
+        </div>
+        <div class="agency-intro">
+          The European Space Agency represents 22 member nations in a collaborative effort to explore space, understand our universe, and develop space technology for European industry and society. ESA operates the Ariane rocket family, runs the Copernicus Earth observation program, and has conducted missions to comets, Mars, Mercury, Venus, and the outer solar system.
+        </div>
+        <div class="satellite-grid">
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">☄️</span>
+              <div>
+                <div class="satellite-name">Rosetta &amp; Philae</div>
+                <div class="satellite-launch">LAUNCHED: MARCH 2, 2004</div>
+              </div>
+            </div>
+            <p class="satellite-desc">ESA's Rosetta spacecraft achieved humanity's first orbit of a comet (67P/Churyumov–Gerasimenko) and deployed the Philae lander for the first soft landing on a comet in 2014. The mission revealed complex organic molecules on the comet's surface, contributing to theories about how life's building blocks were delivered to Earth.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-retired">Mission Complete</span>
+              <span class="sat-tag">Comet</span>
+              <span class="sat-tag">Historic Landing</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🌍</span>
+              <div>
+                <div class="satellite-name">Copernicus / Sentinel Fleet</div>
+                <div class="satellite-launch">LAUNCHED: 2014–PRESENT</div>
+              </div>
+            </div>
+            <p class="satellite-desc">The world's most comprehensive Earth observation program, ESA's Copernicus Sentinel satellites monitor climate change, deforestation, ocean pollution, ice melt, and disaster response in near real-time. Data is freely available to the public and used by governments, scientists, and businesses worldwide.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Earth Obs.</span>
+              <span class="sat-tag">Open Data</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">⭐</span>
+              <div>
+                <div class="satellite-name">Gaia</div>
+                <div class="satellite-launch">LAUNCHED: DEC 19, 2013</div>
+              </div>
+            </div>
+            <p class="satellite-desc">Gaia is creating the most precise 3D map of the Milky Way ever made, measuring the positions, distances, and velocities of nearly 2 billion stars with incredible accuracy. Its data has revolutionized stellar astronomy and allowed scientists to study the history and structure of our galaxy in unprecedented detail.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Astrometry</span>
+              <span class="sat-tag">Milky Way</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">☿</span>
+              <div>
+                <div class="satellite-name">BepiColombo</div>
+                <div class="satellite-launch">LAUNCHED: OCT 20, 2018</div>
+              </div>
+            </div>
+            <p class="satellite-desc">A joint ESA-JAXA mission en route to Mercury, BepiColombo will enter orbit in 2026 to study Mercury's magnetic field, geology, and composition. It's only the third mission ever sent to Mercury and the most comprehensive, comprising two separate orbiters that will study different aspects of the innermost planet.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-ongoing">En Route</span>
+              <span class="sat-tag">Mercury</span>
+              <span class="sat-tag">ESA-JAXA</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🌌</span>
+              <div>
+                <div class="satellite-name">Euclid</div>
+                <div class="satellite-launch">LAUNCHED: JULY 1, 2023</div>
+              </div>
+            </div>
+            <p class="satellite-desc">ESA's dark universe mission, Euclid is mapping the large-scale structure of the cosmos over the past 10 billion years to understand the nature of dark energy and dark matter. Operating from L2, it will survey over a third of the sky and image billions of galaxies, creating the most detailed 3D map of the universe ever produced.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Dark Energy</span>
+              <span class="sat-tag">Cosmology</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🪐</span>
+              <div>
+                <div class="satellite-name">JUICE (Jupiter Icy Moons)</div>
+                <div class="satellite-launch">LAUNCHED: APRIL 14, 2023</div>
+              </div>
+            </div>
+            <p class="satellite-desc">ESA's Jupiter Icy Moons Explorer will arrive at Jupiter in 2031 to study Ganymede, Callisto, and Europa — three moons thought to harbor subsurface liquid water oceans. JUICE will spend 3.5 years in the Jovian system, eventually becoming the first spacecraft to orbit a moon of Jupiter other than our own.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-ongoing">En Route</span>
+              <span class="sat-tag">Jupiter</span>
+              <span class="sat-tag">Ocean Worlds</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!-- JAXA ─────────────────────────────────────────────── -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      <section id="jaxa" class="agency-section">
+        <div class="agency-header">
+          <div class="agency-badge jaxa">🇯🇵</div>
+          <div class="agency-title-block">
+            <h2 class="jaxa-accent">JAXA</h2>
+            <p class="agency-full-name">JAPAN AEROSPACE EXPLORATION AGENCY · JAPAN · EST. 2003</p>
+          </div>
+        </div>
+        <div class="agency-intro">
+          JAXA is Japan's national space agency, formed by the merger of three predecessor organizations in 2003. Japan has pioneered asteroid sample-return missions, Earth observation technology, and contributions to the International Space Station. The Hayabusa missions are among the most technically complex planetary missions ever attempted, successfully returning asteroid samples to Earth.
+        </div>
+        <div class="satellite-grid">
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🪨</span>
+              <div>
+                <div class="satellite-name">Hayabusa2</div>
+                <div class="satellite-launch">LAUNCHED: DEC 3, 2014</div>
+              </div>
+            </div>
+            <p class="satellite-desc">One of the most ambitious sample-return missions ever, Hayabusa2 rendezvoused with asteroid Ryugu, deployed four surface rovers, fired a copper impactor to create an artificial crater, and collected samples from beneath the surface — then returned them to Earth in December 2020. The pristine samples contain organic molecules from the early solar system.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-ongoing">Extended Mission</span>
+              <span class="sat-tag">Asteroid</span>
+              <span class="sat-tag">Sample Return</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🌏</span>
+              <div>
+                <div class="satellite-name">ALOS-3 / Daichi</div>
+                <div class="satellite-launch">ONGOING SERIES</div>
+              </div>
+            </div>
+            <p class="satellite-desc">JAXA's Advanced Land Observing Satellites provide detailed Earth observation data for disaster monitoring, mapmaking, and resource surveying across Asia and the world. The Daichi series is widely used for responding to earthquakes, floods, and tsunamis, providing critical imagery in the hours following natural disasters.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Earth Obs.</span>
+              <span class="sat-tag">Disaster Mgmt.</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">☀️</span>
+              <div>
+                <div class="satellite-name">Hinode (Solar-B)</div>
+                <div class="satellite-launch">LAUNCHED: SEPT 22, 2006</div>
+              </div>
+            </div>
+            <p class="satellite-desc">Japan's solar observatory Hinode studies the Sun's magnetic field, corona, and solar wind with X-ray, optical, and ultraviolet telescopes. It has provided groundbreaking insights into solar flares, coronal mass ejections, and the role of the Sun's magnetic field in driving space weather that affects satellites and power systems on Earth.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Solar Physics</span>
+              <span class="sat-tag">X-Ray</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🌙</span>
+              <div>
+                <div class="satellite-name">SLIM (Moon Sniper)</div>
+                <div class="satellite-launch">LAUNCHED: SEPT 7, 2023</div>
+              </div>
+            </div>
+            <p class="satellite-desc">JAXA's Smart Lander for Investigating Moon landed on the Moon in January 2024 with unprecedented precision — within 55 meters of its target. Japan became the fifth country to achieve a soft lunar landing. Although it landed at an unusual angle, it successfully operated its instruments and survived a lunar night cycle.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-retired">Mission Complete</span>
+              <span class="sat-tag">Moon</span>
+              <span class="sat-tag">Precision Landing</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🌌</span>
+              <div>
+                <div class="satellite-name">Akatsuki (Venus Climate)</div>
+                <div class="satellite-launch">LAUNCHED: MAY 20, 2010</div>
+              </div>
+            </div>
+            <p class="satellite-desc">After missing Venus orbit in 2010 and spending 5 years in solar orbit, Akatsuki successfully entered Venus orbit in December 2015 in one of the most dramatic mission rescues in space history. The spacecraft studies Venus's thick cloud layers, atmospheric dynamics, and lightning, revealing a super-rotating atmosphere with 360 km/h winds.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-retired">Retired</span>
+              <span class="sat-tag">Venus</span>
+              <span class="sat-tag">Atmosphere</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🏠</span>
+              <div>
+                <div class="satellite-name">Kibō (ISS Module)</div>
+                <div class="satellite-launch">LAUNCHED: 2008–2009</div>
+              </div>
+            </div>
+            <p class="satellite-desc">Kibō ("Hope" in Japanese) is the largest single module of the International Space Station, comprising a pressurized laboratory, experiment logistics module, and an exposed facility for experiments in the vacuum of space. Japan regularly supplies the ISS via the HTV (Kounotori) cargo spacecraft.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active (ISS)</span>
+              <span class="sat-tag">Microgravity</span>
+              <span class="sat-tag">Research</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════ -->
+      <!-- ROSCOSMOS ────────────────────────────────────────── -->
+      <!-- ══════════════════════════════════════════════════════ -->
+      <section id="roscosmos" class="agency-section">
+        <div class="agency-header">
+          <div class="agency-badge roscosmos">🇷🇺</div>
+          <div class="agency-title-block">
+            <h2 class="roscos-accent">Roscosmos</h2>
+            <p class="agency-full-name">STATE SPACE CORPORATION ROSCOSMOS · RUSSIA · EST. 1992</p>
+          </div>
+        </div>
+        <div class="agency-intro">
+          Russia's Roscosmos is the successor to the legendary Soviet space program that launched the first satellite (Sputnik, 1957), first human in space (Yuri Gagarin, 1961), and first spacewalk (Alexei Leonov, 1965). Today Roscosmos operates the Soyuz and Progress spacecraft, contributes to the International Space Station, and manages Russia's fleet of military, scientific, and commercial satellites.
+        </div>
+        <div class="satellite-grid">
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🛸</span>
+              <div>
+                <div class="satellite-name">Sputnik 1</div>
+                <div class="satellite-launch">LAUNCHED: OCT 4, 1957</div>
+              </div>
+            </div>
+            <p class="satellite-desc">The world's first artificial Earth satellite, Sputnik 1 changed history when it began transmitting its famous "beep-beep" signal from orbit. It orbited Earth for 3 months before re-entering the atmosphere. Its launch shocked the Western world, ignited the Space Race, and ultimately led to the creation of NASA in 1958.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-retired">Historical</span>
+              <span class="sat-tag">First Satellite</span>
+              <span class="sat-tag">Space Race</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🚀</span>
+              <div>
+                <div class="satellite-name">Soyuz Spacecraft</div>
+                <div class="satellite-launch">SINCE: APRIL 23, 1967</div>
+              </div>
+            </div>
+            <p class="satellite-desc">The Soyuz is the longest-running crewed spacecraft in history, having transported cosmonauts and astronauts to the ISS for decades. Its basic design has remained remarkably consistent, proving so reliable that it was the world's only means of crewed access to the ISS from the Space Shuttle's retirement (2011) until SpaceX Crew Dragon (2020).</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Crewed</span>
+              <span class="sat-tag">ISS Transport</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🌍</span>
+              <div>
+                <div class="satellite-name">GLONASS</div>
+                <div class="satellite-launch">OPERATIONAL: 1995</div>
+              </div>
+            </div>
+            <p class="satellite-desc">Russia's Global Navigation Satellite System is one of only two fully operational global navigation systems alongside GPS (the others — Galileo, BeiDou, NavIC — are regional or less complete). GLONASS provides global positioning coverage with a constellation of 24+ satellites in medium Earth orbit at 19,100 km altitude.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Navigation</span>
+              <span class="sat-tag">Global</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🏠</span>
+              <div>
+                <div class="satellite-name">Mir Space Station</div>
+                <div class="satellite-launch">LAUNCHED: FEB 20, 1986</div>
+              </div>
+            </div>
+            <p class="satellite-desc">Mir was the world's first modular space station, continuously inhabited for nearly a decade and hosting 28 long-duration expeditions. It established records for human spaceflight endurance (Valeri Polyakov spent 437 days aboard) and served as a vital precursor to the International Space Station before its controlled deorbit in 2001.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-retired">Deorbited 2001</span>
+              <span class="sat-tag">Space Station</span>
+              <span class="sat-tag">Record Setting</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">🌙</span>
+              <div>
+                <div class="satellite-name">Luna Programme</div>
+                <div class="satellite-launch">1959–1976 &amp; RESUMED 2023</div>
+              </div>
+            </div>
+            <p class="satellite-desc">The Soviet Luna program achieved dozens of historic firsts: first spacecraft to reach the Moon (Luna 1, 1959), first to land (Luna 9, 1966), and first uncrewed sample return (Luna 16, 1970). Russia revived the program with Luna-25 in 2023, though it crashed due to an engine fault just before landing near the Moon's south pole.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-ongoing">Ongoing</span>
+              <span class="sat-tag">Moon</span>
+              <span class="sat-tag">Legacy Program</span>
+            </div>
+          </div>
+
+          <div class="satellite-card">
+            <div class="satellite-card-top">
+              <span class="satellite-icon">📡</span>
+              <div>
+                <div class="satellite-name">Elektro-L &amp; Meteor</div>
+                <div class="satellite-launch">2011–PRESENT</div>
+              </div>
+            </div>
+            <p class="satellite-desc">Russia's geostationary weather satellites, Elektro-L provides full-disk Earth imagery every 30 minutes, capturing visible and infrared data over Russia and surrounding regions. The Meteor-M series in polar orbit provides weather monitoring, sea-ice tracking, and climate observations, supporting aviation and maritime industries across Russia's vast territory.</p>
+            <div class="satellite-tags">
+              <span class="sat-tag status-active">Active</span>
+              <span class="sat-tag">Meteorology</span>
+              <span class="sat-tag">Earth Obs.</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Chatbot -->
+  <button id="chat-trigger" class="chat-trigger" aria-label="Open AI chat assistant">
+    <span>🤖</span>
+    <span class="chat-badge" aria-hidden="true"></span>
+  </button>
+
+  <div id="chat-window" class="chat-window" role="complementary" aria-label="AstroAI chat">
+    <div class="chat-header">
+      <div class="chat-avatar" aria-hidden="true">🤖</div>
+      <div class="chat-header-info">
+        <h3>AstroAI</h3>
+        <span class="chat-status">Online · Space Expert</span>
+      </div>
+    </div>
+    <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+    <div class="chat-input-area">
+      <textarea id="chat-input" class="chat-input" placeholder="Ask about any satellite or space agency..." rows="1" aria-label="Type your question"></textarea>
+      <button id="chat-send" class="chat-send" aria-label="Send message">➤</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

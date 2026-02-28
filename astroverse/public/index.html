@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space&ME — Explore the Cosmos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>" />
+</head>
+<body>
+
+  <!-- ── Starfield ─────────────────────────────────────────── -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- ── Navigation ────────────────────────────────────────── -->
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="Space&ME Home">Space<span>&amp;ME</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+      <li class="nav-dropdown">
+        <a href="satellites.html" class="nav-dropdown-trigger">Satellites <span class="dropdown-arrow">▾</span></a>
+        <div class="dropdown-menu">
+          <a href="satellites.html#nasa" class="dropdown-item"><span class="agency-dot nasa-dot"></span>NASA</a>
+          <a href="satellites.html#isro" class="dropdown-item"><span class="agency-dot isro-dot"></span>ISRO</a>
+          <a href="satellites.html#esa" class="dropdown-item"><span class="agency-dot esa-dot"></span>ESA</a>
+          <a href="satellites.html#jaxa" class="dropdown-item"><span class="agency-dot jaxa-dot"></span>JAXA</a>
+          <a href="satellites.html#roscosmos" class="dropdown-item"><span class="agency-dot roscosmos-dot"></span>Roscosmos</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <div class="page-wrapper">
+    <main>
+
+      <!-- Hero -->
+      <section class="hero" aria-label="Welcome section">
+        <p class="hero-eyebrow">WELCOME TO THE COSMOS</p>
+        <h1 class="hero-title">
+          Explore the <span class="gradient-text">Universe</span><br />
+          Like Never Before
+        </h1>
+        <p class="hero-subtitle">
+          Discover our solar system, take AI-powered quizzes, and chat with AstroAI — your personal guide to the stars.
+        </p>
+      </section>
+
+      <!-- Planet Grid -->
+      <section class="planets-section" aria-label="Solar system planets">
+        <p class="section-title">OUR SOLAR SYSTEM</p>
+        <h2 class="section-heading">Click a Planet to Explore</h2>
+        <div class="planet-grid" id="planet-grid" role="list" aria-label="Planets of the solar system">
+          <!-- Dynamically built by script.js -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ── Planet Detail Modal ───────────────────────────────── -->
+  <div id="planet-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Planet details">
+    <div class="modal">
+      <button class="modal-close" aria-label="Close planet details">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ── Chatbot ────────────────────────────────────────────── -->
+  <button id="chat-trigger" class="chat-trigger" aria-label="Open AI chat assistant" aria-expanded="false">
+    <span>🤖</span>
+    <span class="chat-badge" aria-hidden="true"></span>
+  </button>
+
+  <div id="chat-window" class="chat-window" role="complementary" aria-label="AstroAI chat">
+    <div class="chat-header">
+      <div class="chat-avatar" aria-hidden="true">🤖</div>
+      <div class="chat-header-info">
+        <h3>AstroAI</h3>
+        <span class="chat-status">Online · Space Expert</span>
+      </div>
+    </div>
+    <div id="chat-messages" class="chat-messages" aria-live="polite" aria-label="Chat messages"></div>
+    <div class="chat-input-area">
+      <textarea
+        id="chat-input"
+        class="chat-input"
+        placeholder="Ask about any planet, star, or space phenomenon..."
+        rows="1"
+        aria-label="Type your space question"
+      ></textarea>
+      <button id="chat-send" class="chat-send" aria-label="Send message">➤</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

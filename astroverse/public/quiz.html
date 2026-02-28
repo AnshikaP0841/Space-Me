@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz — Space&ME</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
+</head>
+<body>
+
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="Space&ME Home">Space<span>&amp;ME</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="quiz.html" class="active">Quiz</a></li>
+      <li class="nav-dropdown">
+        <a href="satellites.html" class="nav-dropdown-trigger">Satellites <span class="dropdown-arrow">▾</span></a>
+        <div class="dropdown-menu">
+          <a href="satellites.html#nasa" class="dropdown-item"><span class="agency-dot nasa-dot"></span>NASA</a>
+          <a href="satellites.html#isro" class="dropdown-item"><span class="agency-dot isro-dot"></span>ISRO</a>
+          <a href="satellites.html#esa" class="dropdown-item"><span class="agency-dot esa-dot"></span>ESA</a>
+          <a href="satellites.html#jaxa" class="dropdown-item"><span class="agency-dot jaxa-dot"></span>JAXA</a>
+          <a href="satellites.html#roscosmos" class="dropdown-item"><span class="agency-dot roscosmos-dot"></span>Roscosmos</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="quiz-page">
+      <div class="quiz-container">
+
+        <!-- Quiz Header -->
+        <div class="quiz-header">
+          <p class="section-title">SPACE CHALLENGE</p>
+          <h1 class="section-heading" style="margin-bottom:0">Test Your Cosmic IQ</h1>
+          <div class="quiz-progress-bar" role="progressbar" aria-label="Quiz progress">
+            <div class="quiz-progress-fill" id="progress-fill" style="width:0%"></div>
+          </div>
+          <div class="quiz-counter" id="quiz-counter">Question 1 of 12</div>
+        </div>
+
+        <!-- Question Area -->
+        <div id="quiz-area">
+          <!-- Question card injected by JS -->
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot -->
+  <button id="chat-trigger" class="chat-trigger" aria-label="Open AI chat assistant">
+    <span>🤖</span>
+    <span class="chat-badge" aria-hidden="true"></span>
+  </button>
+
+  <div id="chat-window" class="chat-window" role="complementary" aria-label="AstroAI chat">
+    <div class="chat-header">
+      <div class="chat-avatar" aria-hidden="true">🤖</div>
+      <div class="chat-header-info">
+        <h3>AstroAI</h3>
+        <span class="chat-status">Online · Space Expert</span>
+      </div>
+    </div>
+    <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+    <div class="chat-input-area">
+      <textarea id="chat-input" class="chat-input" placeholder="Ask anything about space..." rows="1" aria-label="Type your question"></textarea>
+      <button id="chat-send" class="chat-send" aria-label="Send message">➤</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    /* ── Quiz Logic ─────────────────────────────────────────── */
+    const QUESTIONS = [
+      {
+        emoji: '☀️',
+        question: 'What is the closest planet to the Sun?',
+        options: ['Venus', 'Mercury', 'Earth', 'Mars'],
+        answer: 1,
+        explanation: 'Mercury is the closest planet to the Sun, orbiting at an average distance of just 57.9 million km!'
+      },
+      {
+        emoji: '🔴',
+        question: 'Which planet is known as the "Red Planet"?',
+        options: ['Jupiter', 'Saturn', 'Mars', 'Venus'],
+        answer: 2,
+        explanation: 'Mars gets its distinctive red color from iron oxide (rust) on its surface!'
+      },
+      {
+        emoji: '🪐',
+        question: 'Which planet has the most moons in our solar system?',
+        options: ['Jupiter', 'Saturn', 'Uranus', 'Neptune'],
+        answer: 1,
+        explanation: 'Saturn has 146 confirmed moons — the most of any planet in our solar system!'
+      },
+      {
+        emoji: '⭐',
+        question: 'How long does light from the Sun take to reach Earth?',
+        options: ['8 seconds', '8 minutes', '8 hours', '8 days'],
+        answer: 1,
+        explanation: 'Sunlight takes about 8 minutes and 20 seconds to travel the 149.6 million km to Earth!'
+      },
+      {
+        emoji: '🌌',
+        question: 'What is the name of the galaxy we live in?',
+        options: ['Andromeda', 'Triangulum', 'Milky Way', 'Whirlpool'],
+        answer: 2,
+        explanation: 'Our home galaxy is the Milky Way — a barred spiral galaxy with 200–400 billion stars!'
+      },
+      {
+        emoji: '💫',
+        question: 'What causes a solar eclipse?',
+        options: ['Earth passes between Sun and Moon', 'Moon passes between Earth and Sun', 'Sun passes between Earth and Moon', 'Earth\'s shadow falls on the Moon'],
+        answer: 1,
+        explanation: 'A solar eclipse occurs when the Moon passes directly between Earth and the Sun, casting its shadow on Earth!'
+      },
+      {
+        emoji: '🔭',
+        question: 'What was the first artificial satellite launched into orbit?',
+        options: ['Hubble', 'Voyager 1', 'Sputnik 1', 'Explorer 1'],
+        answer: 2,
+        explanation: 'The Soviet Union launched Sputnik 1 on October 4, 1957 — the first artificial satellite to orbit Earth!'
+      },
+      {
+        emoji: '🌑',
+        question: 'How long does it take Earth to orbit the Sun?',
+        options: ['24 hours', '28 days', '365.25 days', '687 days'],
+        answer: 2,
+        explanation: 'Earth completes one orbit around the Sun in approximately 365.25 days — which is why we add a leap year every 4 years!'
+      },
+      {
+        emoji: '🌀',
+        question: 'Which planet rotates on its side with an axial tilt of nearly 98°?',
+        options: ['Neptune', 'Saturn', 'Venus', 'Uranus'],
+        answer: 3,
+        explanation: 'Uranus has an extreme axial tilt of 97.77°, meaning it essentially rolls around the Sun on its side!'
+      },
+      {
+        emoji: '💥',
+        question: 'How old is the universe, approximately?',
+        options: ['4.5 billion years', '13.8 billion years', '100 billion years', '2 billion years'],
+        answer: 1,
+        explanation: 'The universe is approximately 13.8 billion years old, dating back to the Big Bang!'
+      },
+      {
+        emoji: '🌊',
+        question: 'What are gravitational waves?',
+        options: ['Ocean tides caused by the Moon', 'Ripples in spacetime', 'Radio waves from pulsars', 'Sound waves in space'],
+        answer: 1,
+        explanation: 'Gravitational waves are ripples in the fabric of spacetime, first detected by LIGO in 2015 — confirming Einstein\'s century-old prediction!'
+      },
+      {
+        emoji: '🚀',
+        question: 'Who was the first human to walk on the Moon?',
+        options: ['Buzz Aldrin', 'Yuri Gagarin', 'Neil Armstrong', 'Michael Collins'],
+        answer: 2,
+        explanation: 'Neil Armstrong became the first human to walk on the Moon on July 20, 1969, during the Apollo 11 mission!'
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    const quizArea = document.getElementById('quiz-area');
+    const progressFill = document.getElementById('progress-fill');
+    const quizCounter = document.getElementById('quiz-counter');
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQ];
+      answered = false;
+
+      // Update progress
+      const progress = (currentQ / QUESTIONS.length) * 100;
+      progressFill.style.width = `${progress}%`;
+      quizCounter.textContent = `Question ${currentQ + 1} of ${QUESTIONS.length}`;
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      quizArea.innerHTML = `
+        <div class="question-card">
+          <span class="question-icon">${q.emoji}</span>
+          <p class="question-text">${q.question}</p>
+          <div class="options-grid" id="options">
+            ${q.options.map((opt, i) => `
+              <button class="option-btn" data-index="${i}" aria-label="Option ${letters[i]}: ${opt}">
+                <span class="option-letter">${letters[i]}</span>
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="feedback" class="quiz-feedback"></div>
+          <button id="next-btn" class="quiz-next-btn">
+            ${currentQ < QUESTIONS.length - 1 ? 'NEXT QUESTION →' : 'SEE RESULTS 🎉'}
+          </button>
+        </div>
+      `;
+
+      // Attach option listeners
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleAnswer(parseInt(btn.dataset.index)));
+      });
+
+      document.getElementById('next-btn').addEventListener('click', nextQuestion);
+    }
+
+    function handleAnswer(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const q = QUESTIONS[currentQ];
+      const buttons = document.querySelectorAll('.option-btn');
+      const feedback = document.getElementById('feedback');
+      const nextBtn = document.getElementById('next-btn');
+
+      const isCorrect = selectedIndex === q.answer;
+      if (isCorrect) score++;
+
+      // Style buttons
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.answer) btn.classList.add('correct');
+        else if (i === selectedIndex && !isCorrect) btn.classList.add('incorrect');
+      });
+
+      // Show feedback
+      feedback.className = `quiz-feedback show ${isCorrect ? 'correct-fb' : 'incorrect-fb'}`;
+      feedback.innerHTML = isCorrect
+        ? `✅ <strong>Correct!</strong> ${q.explanation}`
+        : `❌ <strong>Not quite!</strong> The correct answer is <strong>${q.options[q.answer]}</strong>. ${q.explanation}`;
+
+      nextBtn.classList.add('show');
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < QUESTIONS.length) {
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      progressFill.style.width = '100%';
+      quizCounter.textContent = `Completed!`;
+
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      let resultTitle, resultMsg, resultEmoji;
+
+      if (pct === 100) {
+        resultEmoji = '🏆'; resultTitle = 'Perfect Score!';
+        resultMsg = 'Incredible! You have the mind of an astronaut. Your cosmic knowledge is truly out of this world!';
+      } else if (pct >= 80) {
+        resultEmoji = '🌟'; resultTitle = 'Space Cadet!';
+        resultMsg = 'Outstanding work! You clearly have a passion for the cosmos. Keep exploring and you\'ll be a true space expert!';
+      } else if (pct >= 60) {
+        resultEmoji = '🚀'; resultTitle = 'Rising Astronomer!';
+        resultMsg = 'Great effort! You know your way around the solar system. A little more studying and you\'ll be reaching for the stars!';
+      } else if (pct >= 40) {
+        resultEmoji = '🔭'; resultTitle = 'Space Apprentice!';
+        resultMsg = 'Not bad for a first mission! Head over to the Explore page to learn more and try the quiz again!';
+      } else {
+        resultEmoji = '🌱'; resultTitle = 'Just Launched!';
+        resultMsg = 'Every expert starts somewhere! Visit the Explore section to learn fascinating space facts and try again!';
+      }
+
+      quizArea.innerHTML = `
+        <div class="quiz-results">
+          <div class="score-circle" style="--score-pct: ${pct}%">
+            <div class="score-inner">
+              <span class="score-number">${score}/${QUESTIONS.length}</span>
+              <span class="score-label">${pct}%</span>
+            </div>
+          </div>
+          <div class="question-icon" style="font-size:3rem; display:block; margin-bottom:0.5rem">${resultEmoji}</div>
+          <h2 class="results-title">${resultTitle}</h2>
+          <p class="results-message">${resultMsg}</p>
+          <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+            <button class="quiz-restart-btn" onclick="restartQuiz()">TRY AGAIN 🔄</button>
+            <a href="explore.html" style="padding: 0.9rem 2.5rem; border: 1px solid rgba(0,212,255,0.3); border-radius: 14px; font-family: var(--font-display); font-size: 0.75rem; letter-spacing: 2px; color: var(--aurora-cyan); transition: all 0.3s;">EXPLORE MORE 🔭</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function restartQuiz() {
+      currentQ = 0;
+      score = 0;
+      renderQuestion();
+    }
+
+    // ── Start the quiz
+    renderQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore — Space&ME</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔭</text></svg>" />
+</head>
+<body>
+
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="Space&ME Home">Space<span>&amp;ME</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html" class="active">Explore</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+      <li class="nav-dropdown">
+        <a href="satellites.html" class="nav-dropdown-trigger">Satellites <span class="dropdown-arrow">▾</span></a>
+        <div class="dropdown-menu">
+          <a href="satellites.html#nasa" class="dropdown-item"><span class="agency-dot nasa-dot"></span>NASA</a>
+          <a href="satellites.html#isro" class="dropdown-item"><span class="agency-dot isro-dot"></span>ISRO</a>
+          <a href="satellites.html#esa" class="dropdown-item"><span class="agency-dot esa-dot"></span>ESA</a>
+          <a href="satellites.html#jaxa" class="dropdown-item"><span class="agency-dot jaxa-dot"></span>JAXA</a>
+          <a href="satellites.html#roscosmos" class="dropdown-item"><span class="agency-dot roscosmos-dot"></span>Roscosmos</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="explore-page">
+
+      <!-- Hero -->
+      <div class="explore-hero">
+        <p class="hero-eyebrow">COSMIC KNOWLEDGE BASE</p>
+        <h1 class="hero-title" style="font-size: clamp(2rem, 5vw, 3.5rem); opacity:1;">
+          <span class="gradient-text">Explore</span> the Universe
+        </h1>
+        <p class="hero-subtitle" style="margin: 0 auto;">
+          Dive deep into fascinating space topics — from black holes to galaxies, from the Big Bang to space travel.
+        </p>
+      </div>
+
+      <!-- Explore Cards Grid -->
+      <div class="explore-grid">
+
+        <div class="explore-card" style="animation-delay:0.05s">
+          <span class="explore-card-icon">⚫</span>
+          <h3>Black Holes</h3>
+          <p>Black holes are regions of spacetime where gravity is so strong that nothing — not even light — can escape. They form when massive stars collapse at the end of their lives. The point of no return is called the event horizon. Supermassive black holes lurk at the center of nearly every large galaxy.</p>
+        </div>
+
+        <div class="explore-card" style="animation-delay:0.1s">
+          <span class="explore-card-icon">🌌</span>
+          <h3>The Milky Way</h3>
+          <p>Our home galaxy is a barred spiral galaxy about 100,000 light-years in diameter, containing 200–400 billion stars. Our solar system sits in the Orion Arm, about 26,000 light-years from the galactic center. The Milky Way takes 225–250 million years to complete one full rotation.</p>
+        </div>
+
+        <div class="explore-card" style="animation-delay:0.15s">
+          <span class="explore-card-icon">💥</span>
+          <h3>The Big Bang</h3>
+          <p>About 13.8 billion years ago, all matter, energy, space, and time erupted from an infinitely dense singularity and has been expanding ever since. The cosmic microwave background radiation — a faint glow of ancient light — is the lasting echo of this primordial event, still detectable across the universe today.</p>
+        </div>
+
+        <div class="explore-card" style="animation-delay:0.2s">
+          <span class="explore-card-icon">⭐</span>
+          <h3>Stars & Their Life Cycles</h3>
+          <p>Stars are born in nebulae — vast clouds of gas and dust — when gravity pulls material together until nuclear fusion ignites. Depending on their mass, they live millions to billions of years before dying as planetary nebulae, white dwarfs, neutron stars, or dramatic supernovae. Our Sun is about halfway through its 10-billion-year lifespan.</p>
+        </div>
+
+        <div class="explore-card" style="animation-delay:0.25s">
+          <span class="explore-card-icon">🚀</span>
+          <h3>Space Exploration</h3>
+          <p>Human spaceflight began in 1961 with Yuri Gagarin. The 1969 Apollo 11 Moon landing was humanity's greatest adventure. Today astronauts live aboard the ISS, orbiting at 28,000 km/h. SpaceX, NASA, ESA, and others are now developing missions to return to the Moon and eventually land humans on Mars.</p>
+        </div>
+
+        <div class="explore-card" style="animation-delay:0.3s">
+          <span class="explore-card-icon">☄️</span>
+          <h3>Asteroids, Comets & Meteors</h3>
+          <p>Asteroids are rocky remnants from the solar system's formation, concentrated in the Asteroid Belt between Mars and Jupiter. Comets are icy bodies that develop glowing tails of gas and dust when heated by the Sun. When space debris burns up in Earth's atmosphere, it creates a brilliant meteor — or "shooting star" — streak across the sky.</p>
+        </div>
+
+        <div class="explore-card" style="animation-delay:0.35s">
+          <span class="explore-card-icon">🌑</span>
+          <h3>Earth's Moon</h3>
+          <p>The Moon formed about 4.5 billion years ago when a Mars-sized body collided with early Earth. It stabilizes our planet's axial tilt and creates ocean tides. The Moon is slowly drifting away from Earth at 3.8 cm per year. It has no atmosphere, so footprints left by Apollo astronauts will last millions of years.</p>
+        </div>
+
+        <div class="explore-card" style="animation-delay:0.4s">
+          <span class="explore-card-icon">🌫️</span>
+          <h3>Dark Matter & Dark Energy</h3>
+          <p>Only about 5% of the universe is ordinary matter. Dark matter (27%) is invisible but detectable through gravitational effects — it's the "scaffolding" that holds galaxies together. Dark energy (68%) is an even greater mystery: a repulsive force causing the universe's expansion to accelerate. Both remain among science's deepest unsolved puzzles.</p>
+        </div>
+
+        <div class="explore-card" style="animation-delay:0.45s">
+          <span class="explore-card-icon">🔭</span>
+          <h3>Telescopes & Observatories</h3>
+          <p>The Hubble Space Telescope revolutionized astronomy, capturing images billions of light-years away since 1990. The James Webb Space Telescope (2021) can see even further, capturing light from the first galaxies after the Big Bang. Radio telescopes, X-ray observatories, and gravitational wave detectors are unveiling new cosmic phenomena every year.</p>
+        </div>
+
+        <div class="explore-card" style="animation-delay:0.5s">
+          <span class="explore-card-icon">👽</span>
+          <h3>The Search for Life</h3>
+          <p>Scientists search for extraterrestrial life by looking for liquid water, the right chemistry, and energy sources. Mars, Europa (Jupiter's moon), and Enceladus (Saturn's moon) are considered the most promising locations in our solar system. SETI uses radio telescopes to scan for intelligent signals from distant civilizations.</p>
+        </div>
+
+        <div class="explore-card" style="animation-delay:0.55s">
+          <span class="explore-card-icon">📐</span>
+          <h3>Scale of the Universe</h3>
+          <p>A light-year is the distance light travels in one year — about 9.46 trillion km. The observable universe spans 93 billion light-years. Our galaxy is one of an estimated 2 trillion galaxies. The nearest star system, Alpha Centauri, is 4.37 light-years away — about 41.2 trillion km — making even our cosmic neighborhood mind-bogglingly vast.</p>
+        </div>
+
+        <div class="explore-card" style="animation-delay:0.6s">
+          <span class="explore-card-icon">🌊</span>
+          <h3>Gravitational Waves</h3>
+          <p>In 2015, LIGO detected gravitational waves for the first time — ripples in spacetime caused by two merging black holes 1.3 billion light-years away. This confirmed a century-old prediction by Einstein and opened an entirely new window for observing the universe. These waves travel at the speed of light and pass through everything without obstruction.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot -->
+  <button id="chat-trigger" class="chat-trigger" aria-label="Open AI chat assistant">
+    <span>🤖</span>
+    <span class="chat-badge" aria-hidden="true"></span>
+  </button>
+
+  <div id="chat-window" class="chat-window" role="complementary" aria-label="AstroAI chat">
+    <div class="chat-header">
+      <div class="chat-avatar" aria-hidden="true">🤖</div>
+      <div class="chat-header-info">
+        <h3>AstroAI</h3>
+        <span class="chat-status">Online · Space Expert</span>
+      </div>
+    </div>
+    <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+    <div class="chat-input-area">
+      <textarea id="chat-input" class="chat-input" placeholder="Ask anything about space..." rows="1" aria-label="Type your question"></textarea>
+      <button id="chat-send" class="chat-send" aria-label="Send message">➤</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
